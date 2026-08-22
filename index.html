@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JF Cake Design — Bolos de Casamento & Cursos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: '#c5a059',
+                        'gold-dark': '#a37f3a',
+                        'gold-light': '#f3e8d3',
+                        cream: '#faf6f0',
+                        dark: '#1a1a1a'
+                    },
+                    fontFamily: {
+                        serif: ['Cormorant Garamond', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #faf6f0; -webkit-tap-highlight-color: transparent; }
+        .scroll-clean::-webkit-scrollbar { display: none; }
+        .scroll-clean { -ms-overflow-style: none; scrollbar-width: none; }
+        .img-fade { transition: opacity 0.3s ease-in-out, transform 0.3s ease-out; }
+    </style>
+</head>
+<body class="text-dark antialiased selection:bg-gold selection:text-white pb-24 md:pb-0 font-sans">
+
+    <!-- NAV BAR E HEADER -->
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <!-- ESTRUTURA DO LOGÓTIPO CORRIGIDA -->
+                    <div class="w-12 h-12 rounded-full border-2 border-gold flex items-center justify-center bg-cream font-serif font-bold text-gold text-xl tracking-tighter overflow-hidden shrink-0 shadow-sm">
+                        <img src="img/logo.jpg" onerror="this.onerror=null; this.nextElementSibling.classList.remove('hidden'); this.remove();" alt="JF Cake Design Logo" class="w-full h-full object-cover">
+                        <span class="hidden">JF</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl sm:text-2xl font-serif font-bold text-dark tracking-wide uppercase leading-none">JF Cake Design</span>
+                        <span class="text-[10px] text-gold-dark uppercase tracking-widest font-semibold italic mt-1">Maputo</span>
+                    </div>
+                </a>
+                
+                <nav class="hidden md:flex space-x-8 font-semibold text-gray-700 uppercase tracking-wider text-xs">
+                    <a href="#inicio" class="hover:text-gold transition duration-200">Início</a>
+                    <a href="#cursos" class="hover:text-gold transition duration-200 text-gold font-bold">Cursos & Academy</a>
+                    <a href="#casamentos" class="hover:text-gold transition duration-200">Bolos de Casamento</a>
+                    <a href="#decoracoes" class="hover:text-gold transition duration-200">Decoração</a>
+                    <a href="#catalogo" class="hover:text-gold transition duration-200">Catálogo</a>
+                    <a href="#calculadora" class="hover:text-gold transition duration-200">Orçamentos</a>
+                    <a href="#contacto-secao" class="hover:text-gold transition duration-200">Contacto</a>
+                </nav>
+
+                <button onclick="toggleCarrinho()" class="relative bg-cream hover:bg-gold-light text-gold-dark px-4 py-2.5 rounded-xl transition flex items-center gap-2 font-semibold text-sm border border-gold/30">
+                    <i class="fa-solid fa-cake-candles text-gold text-lg"></i>
+                    <span class="hidden sm:inline">Minha Seleção</span>
+                    <span id="cart-count-header" class="bg-gold text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative text-white min-h-[65vh] flex items-center overflow-hidden bg-gradient-to-r from-dark via-gray-900 to-dark py-12 md:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div class="space-y-6 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 bg-gold/20 text-gold-light border border-gold/40 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase backdrop-blur-sm">
+                        <i class="fa-solid fa-award"></i> +8 Anos de Experiência em Cake Design
+                    </div>
+                    <h1 class="text-4xl sm:text-6xl font-serif font-extrabold tracking-tight text-white leading-tight">
+                        Arte em Bolos de Casamento & Formação
+                    </h1>
+                    <p class="text-gold-light text-lg sm:text-xl font-light italic">
+                        Transformamos momentos especiais em memórias inesquecíveis e formamos as melhores confeiteiras do país.
+                    </p>
+                    <p class="text-gray-300 text-xs sm:text-sm leading-relaxed max-w-lg mx-auto md:mx-0">
+                        Especialista em bolos de casamento luxuosos, decorações personalizadas para eventos e cursos do zero à confeiteira expert.
+                    </p>
+                    <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#cursos" class="bg-gold hover:bg-gold-dark text-white font-bold px-8 py-3.5 rounded-xl shadow-xl transition-all duration-300 text-center uppercase tracking-wider text-xs flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-graduation-cap"></i> Ver Cursos Abertos
+                        </a>
+                        <a href="#casamentos" class="bg-transparent hover:bg-white/10 text-white border border-gold font-bold px-8 py-3.5 rounded-xl transition-all duration-300 text-center uppercase tracking-wider text-xs flex items-center justify-center gap-2">
+                            Bolos de Casamento <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center md:justify-end">
+                    <div class="relative w-full max-w-md aspect-square rounded-3xl overflow-hidden shadow-2xl border-2 border-gold/40 group">
+                        <img src="img/casam.png" onerror="tratarErroImagem(this)" onclick="abrirZoom(this.src)" alt="JF Cake Design Destaque" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-zoom-in">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 text-white space-y-1">
+                            <span class="text-xs uppercase tracking-widest text-gold font-semibold">Exclusividade & Elegância</span>
+                            <h3 class="font-serif text-2xl font-bold">JF Cake Design</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1º SEÇÃO: CURSOS & ACADEMY (JF ACADEMY) -->
+    <section id="cursos" class="bg-white py-16 border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-2 mb-12">
+                <span class="bg-gold/10 text-gold-dark text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-widest border border-gold/30 inline-block">
+                    <i class="fa-solid fa-graduation-cap mr-1"></i> JF Academy
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-dark tracking-tight">Cursos Profissionais de Confeitaria</h2>
+                <p class="text-gray-500 text-xs sm:text-sm max-w-xl mx-auto">Do zero à confeiteira expert — Aprenda as técnicas avançadas de cake design com quem é referência no mercado em Maputo.</p>
+                <div class="w-20 h-0.5 bg-gold mx-auto rounded-full mt-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- CURSO 1 -->
+                <div class="bg-cream rounded-3xl overflow-hidden border border-gold/30 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div class="p-8 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="bg-gold text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Inscrições Abertas</span>
+                            <i class="fa-solid fa-award text-gold text-2xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-dark group-hover:text-gold transition">Do Zero à Confeiteira Expert</h3>
+                        <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                            Curso prático e presencial desenhado para quem deseja dominar massas, recheios estruturados, nivelamento perfeito, prensagem e coberturas impecáveis em Pasta Americana e Buttercream.
+                        </p>
+                        <ul class="space-y-2 text-xs text-gray-700 pt-2 border-t border-gold/20">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold"></i> Certificado de Conclusão Acreditado</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold"></i> Material Prático Incluído</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold"></i> Suporte e Acompanhamento Pós-Curso</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 flex items-center justify-between border-t border-gold/10 mt-4">
+                        <div>
+                            <span class="text-xs text-gray-400 block uppercase">Investimento</span>
+                            <span class="text-xl font-bold text-gold-dark">Sob Consulta</span>
+                        </div>
+                        <button onclick="adicionarPromoAoCarrinho('Curso: Do Zero à Confeiteira Expert', 0, 'JF Academy — Inscrição')" class="bg-dark hover:bg-gold text-white hover:text-white px-6 py-3 rounded-xl font-bold text-xs transition duration-300 uppercase tracking-wider shadow-md">
+                            Garantir Vaga
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CURSO 2 -->
+                <div class="bg-cream rounded-3xl overflow-hidden border border-gold/30 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div class="p-8 space-y-4">
+                        <div class="flex justify-between items-start">
+                            <span class="bg-dark text-gold text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-gold/30">Módulo Avançado</span>
+                            <i class="fa-solid fa-crown text-gold text-2xl"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-dark group-hover:text-gold transition">Especialização em Bolos de Casamento</h3>
+                        <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                            Aprenda a criar bolos imponentes de vários andares, técnicas de montagem segura, transporte, flores de açúcar realistas e acabamentos rendados de altíssimo luxo.
+                        </p>
+                        <ul class="space-y-2 text-xs text-gray-700 pt-2 border-t border-gold/20">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold"></i> Técnicas de Estrutura de Andares</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold"></i> Modelagem de Flores em Açúcar</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold"></i> Precificação e Gestão de Encomendas</li>
+                        </ul>
+                    </div>
+                    <div class="p-8 pt-0 flex items-center justify-between border-t border-gold/10 mt-4">
+                        <div>
+                            <span class="text-xs text-gray-400 block uppercase">Investimento</span>
+                            <span class="text-xl font-bold text-gold-dark">Sob Consulta</span>
+                        </div>
+                        <button onclick="adicionarPromoAoCarrinho('Curso: Especialização em Bolos de Casamento', 0, 'JF Academy — Módulo Avançado')" class="bg-dark hover:bg-gold text-white hover:text-white px-6 py-3 rounded-xl font-bold text-xs transition duration-300 uppercase tracking-wider shadow-md">
+                            Garantir Vaga
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2º SEÇÃO: BOLOS DE CASAMENTO -->
+    <section id="casamentos" class="bg-cream py-16 border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-2 mb-12">
+                <span class="bg-gold text-white text-[10px] sm:text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-widest shadow-sm inline-block">
+                    <i class="fa-solid fa-heart mr-1"></i> Momentos Inesquecíveis
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-dark tracking-tight">Bolos de Casamento de Luxo</h2>
+                <p class="text-gray-600 text-xs sm:text-sm max-w-xl mx-auto">Cada detalhe planeado com elegância e requinte para o seu grande dia.</p>
+                <div class="w-20 h-0.5 bg-gold mx-auto rounded-full mt-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- CASAMENTO ITEM 1 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-gold/20 hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
+                    <div class="relative aspect-[4/5] bg-gray-100 overflow-hidden">
+                        <img src="img/boloc1.png" onerror="tratarErroImagem(this)" onclick="abrirZoom(this.src)" alt="Bolo de Casamento Floral" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-zoom-in">
+                        <span class="absolute top-4 right-4 bg-dark/80 text-gold text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-md">Exclusivo</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="font-serif text-xl font-bold text-dark group-hover:text-gold transition">Bolo Floral de Luxo</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed">Desenho impecável com acabamento em pasta refinada e arranjos florais naturais ou em açúcar.</p>
+                        <button onclick="adicionarPromoAoCarrinho('Bolo de Casamento Floral de Luxo', 0, 'Solicitação de Orçamento Exclusivo')" class="w-full mt-2 bg-cream hover:bg-gold hover:text-white text-gold-dark font-bold py-3 rounded-xl border border-gold/30 text-xs uppercase tracking-wider transition">
+                            Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CASAMENTO ITEM 2 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-gold/20 hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
+                    <div class="relative aspect-[4/5] bg-gray-100 overflow-hidden">
+                        <img src="img/boloc3.png" onerror="tratarErroImagem(this)" onclick="abrirZoom(this.src)" alt="Bolo Clássico Multi-Andares" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-zoom-in">
+                        <span class="absolute top-4 right-4 bg-dark/80 text-gold text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-md">Clássico</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="font-serif text-xl font-bold text-dark group-hover:text-gold transition">Bolo de Andares Majestoso</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed">Estrutura imponente de 3 a 5 andares, perfeita para grandes recepções e festas de gala.</p>
+                        <button onclick="adicionarPromoAoCarrinho('Bolo de Casamento Multi-Andares Majestoso', 0, 'Solicitação de Orçamento Exclusivo')" class="w-full mt-2 bg-cream hover:bg-gold hover:text-white text-gold-dark font-bold py-3 rounded-xl border border-gold/30 text-xs uppercase tracking-wider transition">
+                            Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CASAMENTO ITEM 3 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-gold/20 hover:shadow-2xl transition duration-300 flex flex-col justify-between group">
+                    <div class="relative aspect-[4/5] bg-gray-100 overflow-hidden">
+                        <img src="img/boloc5.png" onerror="tratarErroImagem(this)" onclick="abrirZoom(this.src)" alt="Bolo Cênico e Recepções" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-zoom-in">
+                        <span class="absolute top-4 right-4 bg-dark/80 text-gold text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-md">Moderno</span>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="font-serif text-xl font-bold text-dark group-hover:text-gold transition">Design Minimalista & Dourado</h3>
+                        <p class="text-gray-500 text-xs leading-relaxed">Texturas contemporâneas com detalhes em folha de ouro 24k e linhas arquitetónicas refinadas.</p>
+                        <button onclick="adicionarPromoAoCarrinho('Bolo Minimalista com Ouro', 0, 'Solicitação de Orçamento Exclusivo')" class="w-full mt-2 bg-cream hover:bg-gold hover:text-white text-gold-dark font-bold py-3 rounded-xl border border-gold/30 text-xs uppercase tracking-wider transition">
+                            Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3º SEÇÃO: DECORAÇÃO & EVENTOS -->
+    <section id="decoracoes" class="bg-white py-16 border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <span class="bg-gold/10 text-gold-dark text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-widest border border-gold/30 inline-block">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Decorações & Styling
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-serif font-bold text-dark">
+                        Decoração de Mesas de Doces & Recepções
+                    </h2>
+                    <p class="text-gray-600 text-xs sm:text-sm leading-relaxed">
+                        Além do bolo principal, projetamos a harmonia completa da mesa principal do seu evento. Oferecemos consultoria estática, aluguer de suportes de cristal e bronze, arranjos florais dedicados e montagem profissional no local do evento.
+                    </p>
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-cream border border-gold/40 flex items-center justify-center text-gold text-sm shrink-0 mt-0.5">
+                                <i class="fa-solid fa-gem"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark text-sm">Styling Exclusivo para Casamentos</h4>
+                                <p class="text-gray-500 text-xs">Mesa de doces harmonizada com o tema visual da noiva.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-full bg-cream border border-gold/40 flex items-center justify-center text-gold text-sm shrink-0 mt-0.5">
+                                <i class="fa-solid fa-sparkles"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark text-sm">Doces Finos & Suportes Premium</h4>
+                                <p class="text-gray-500 text-xs">Apresentação sofisticada que impressiona todos os convidados.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-2">
+                        <button onclick="adicionarPromoAoCarrinho('Serviço de Decoração de Mesa de Doces', 0, 'Consultoria de Evento')" class="bg-gold hover:bg-gold-dark text-white font-bold px-7 py-3.5 rounded-xl transition shadow-lg text-xs uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-comments"></i> Consultar Serviço de Decoração
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="img/doces.png" onerror="tratarErroImagem(this)" onclick="abrirZoom(this.src)" alt="Mesa Decorada 1" class="rounded-2xl object-cover aspect-square w-full shadow-md border border-gold/20 cursor-zoom-in hover:scale-105 transition duration-300">
+                    <img src="img/sobre.png" onerror="tratarErroImagem(this)" onclick="abrirZoom(this.src)" alt="Mesa Decorada 2" class="rounded-2xl object-cover aspect-square w-full shadow-md border border-gold/20 cursor-zoom-in hover:scale-105 transition duration-300 mt-6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4º SEÇÃO: CATÁLOGO GERAL -->
+    <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center space-y-2 mb-10">
+            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-dark tracking-tight">Catálogo de Encomendas</h2>
+            <p class="text-gray-500 text-xs sm:text-sm">Escolha seus produtos e personalize sabores ou especificações</p>
+            <div class="w-16 h-0.5 bg-gold mx-auto rounded-full mt-3"></div>
+        </div>
+
+        <div class="max-w-lg mx-auto mb-8">
+            <div class="relative flex items-center bg-white shadow-sm border border-gold/30 rounded-2xl overflow-hidden focus-within:ring-2 focus-within:ring-gold/30 transition-all">
+                <span class="pl-4 text-gold"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" id="campo-busca" oninput="filtrarProdutos()" placeholder="Buscar bolo, curso, sobremesa..." class="w-full pl-3 pr-4 py-3 text-sm bg-transparent outline-none text-dark">
+            </div>
+        </div>
+
+        <div class="w-full border-b border-gold/20 mb-8 overflow-hidden">
+            <div class="flex space-x-2 overflow-x-auto pb-3 scroll-clean justify-start md:justify-center" id="container-categorias">
+                <button onclick="filtrarCategoria('todos', this)" class="btn-cat shrink-0 px-5 py-2 rounded-xl font-bold bg-gold text-white text-xs transition shadow-sm">Todos</button>
+                <button onclick="filtrarCategoria('bolos', this)" class="btn-cat shrink-0 px-5 py-2 rounded-xl font-medium text-gray-600 hover:text-gold text-xs transition">Bolos Decorados</button>
+                <button onclick="filtrarCategoria('cursos', this)" class="btn-cat shrink-0 px-5 py-2 rounded-xl font-medium text-gray-600 hover:text-gold text-xs transition">Cursos & Workshops</button>
+                <button onclick="filtrarCategoria('doces', this)" class="btn-cat shrink-0 px-5 py-2 rounded-xl font-medium text-gray-600 hover:text-gold text-xs transition">Doces Finos</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="lista-produtos"></div>
+    </section>
+
+    <!-- CALCULADORA DE EVENTOS / ORÇAMENTOS -->
+    <section id="calculadora" class="bg-white py-16 border-t border-gold/20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-2 mb-10">
+                <span class="text-xs font-bold text-gold-dark uppercase tracking-widest">Simulador Rápido</span>
+                <h2 class="text-3xl font-serif font-bold text-dark tracking-tight">Calculadora de Bolo para Eventos</h2>
+                <p class="text-gray-500 text-xs sm:text-sm">Descubra o tamanho e número de andares ideal para os seus convidados</p>
+                <div class="w-16 h-0.5 bg-gold mx-auto rounded-full mt-3"></div>
+            </div>
+
+            <div class="bg-cream rounded-3xl p-6 sm:p-10 shadow-lg border border-gold/30 space-y-6">
+                <form id="formCalculadora" onsubmit="calcularEvento(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="calcPessoas" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">Nº de Convidados *</label>
+                        <input type="number" id="calcPessoas" min="1" placeholder="Ex: 80" required class="w-full p-3.5 border border-gold/30 rounded-xl text-sm focus:outline-none focus:border-gold bg-white">
+                    </div>
+
+                    <div>
+                        <label for="calcTipo" class="block text-xs font-bold text-dark uppercase tracking-wider mb-2">Tipo de Celebração *</label>
+                        <select id="calcTipo" required class="w-full p-3.5 border border-gold/30 rounded-xl text-sm focus:outline-none focus:border-gold bg-white">
+                            <option value="Casamento">Casamento</option>
+                            <option value="Aniversário de Gala">Aniversário de Gala</option>
+                            <option value="Baptizado / Comunhão">Baptizado / Comunhão</option>
+                            <option value="Evento Corporativo">Evento Corporativo</option>
+                        </select>
+                    </div>
+
+                    <div class="sm:col-span-2 pt-2">
+                        <button type="submit" class="w-full bg-gold hover:bg-gold-dark text-white font-bold py-4 rounded-xl transition shadow-md flex items-center justify-center gap-2 text-xs uppercase tracking-wider">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Calcular Estrutura Recomendada
+                        </button>
+                    </div>
+                </form>
+
+                <div id="resultadoCalculadora" class="hidden bg-white p-6 rounded-2xl border border-gold/30 space-y-4 shadow-sm">
+                    <h3 class="font-serif font-bold text-dark text-lg border-b border-gold/20 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-check text-gold"></i> Recomendação JF Cake Design:
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                        <div class="bg-cream p-4 rounded-xl border border-gold/20">
+                            <strong class="text-dark block mb-1">🎂 Estrutura Recomendada:</strong>
+                            <span id="resBolo" class="text-gold-dark font-bold text-base">Bolo de 3 Andares</span>
+                        </div>
+                        <div class="bg-cream p-4 rounded-xl border border-gold/20">
+                            <strong class="text-dark block mb-1">🧁 Doces Finos Recomendados:</strong>
+                            <span id="resSalgados" class="text-gold-dark font-bold text-base">240 unidades</span>
+                        </div>
+                    </div>
+
+                    <button onclick="enviarCalculoWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-xs uppercase tracking-wider">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Solicitar Orçamento via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO EXCLUSIVA DE CONTACTO -->
+    <section id="contacto-secao" class="bg-cream py-16 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-2 mb-12">
+                <span class="bg-gold text-white text-[10px] sm:text-xs font-bold px-3.5 py-1.5 rounded-full uppercase tracking-widest shadow-sm inline-block">
+                    <i class="fa-solid fa-paper-plane mr-1"></i> Atendimento
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-dark tracking-tight">Entre em Contacto</h2>
+                <p class="text-gray-600 text-xs sm:text-sm">Agende o seu atendimento ou faça a sua inscrição</p>
+                <div class="w-16 h-0.5 bg-gold mx-auto rounded-full mt-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- TELEFONE / WHATSAPP -->
+                <div class="bg-white p-8 rounded-3xl border border-gold/20 shadow-sm hover:shadow-md transition text-center space-y-3">
+                    <div class="w-14 h-14 bg-cream border border-gold/30 rounded-full flex items-center justify-center mx-auto text-gold text-2xl">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-dark text-lg">Contacto Directo</h3>
+                    <p class="text-xs text-gray-500">Inscrições em Cursos e Encomendas de Bolos</p>
+                    <a href="https://wa.me/258842178621" target="_blank" class="inline-block font-bold text-gold-dark hover:text-gold text-base tracking-wide pt-1">
+                        +258 84 217 8621
+                    </a>
+                </div>
+
+                <!-- LOCALIZAÇÃO -->
+                <div class="bg-white p-8 rounded-3xl border border-gold/20 shadow-sm hover:shadow-md transition text-center space-y-3">
+                    <div class="w-14 h-14 bg-cream border border-gold/30 rounded-full flex items-center justify-center mx-auto text-gold text-2xl">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-dark text-lg">Atelier</h3>
+                    <p class="text-xs text-gray-500">Atendimento presencial com agendamento prévio</p>
+                    <span class="inline-block font-bold text-dark text-sm pt-1">
+                        Maputo, Moçambique
+                    </span>
+                </div>
+
+                <!-- REDES SOCIAIS -->
+                <div class="bg-white p-8 rounded-3xl border border-gold/20 shadow-sm hover:shadow-md transition text-center space-y-3">
+                    <div class="w-14 h-14 bg-cream border border-gold/30 rounded-full flex items-center justify-center mx-auto text-gold text-2xl">
+                        <i class="fa-solid fa-hashtag"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-dark text-lg">Redes Sociais</h3>
+                    <p class="text-xs text-gray-500">Acompanhe as nossas criações diárias</p>
+                    <div class="flex justify-center gap-4 text-2xl pt-2">
+                        <a href="https://wa.me/258842178621" target="_blank" class="text-gold hover:text-gold-dark transition"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://www.instagram.com/jf_cake_design" target="_blank" class="text-gold hover:text-gold-dark transition"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE ZOOM -->
+    <div id="modalZoom" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4 backdrop-blur-md cursor-zoom-out" onclick="fecharZoom()">
+        <button onclick="fecharZoom()" class="absolute top-5 right-5 text-white/80 hover:text-white text-3xl z-50 p-2"><i class="fa-solid fa-xmark"></i></button>
+        <img id="imgModalZoom" src="" alt="Imagem Ampliada" class="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl">
+    </div>
+
+    <!-- MODAL DE PERSONALIZAÇÃO -->
+    <div id="modalOpcoes" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl transform transition-all flex flex-col max-h-[90vh]">
+            <div class="relative bg-dark text-white p-5 flex items-center justify-between border-b border-gold/30">
+                <h3 id="modalOpcoesTitulo" class="font-serif font-bold text-lg text-gold">Personalizar Seleção</h3>
+                <button onclick="fecharModalOpcoes()" class="text-white/80 hover:text-white text-xl p-1"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="p-6 overflow-y-auto space-y-4 flex-1" id="modalOpcoesCorpo"></div>
+
+            <div class="p-5 border-t border-gray-100 bg-cream flex items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs text-gray-400 block uppercase">Valor Estimado</span>
+                    <span id="modalOpcoesPreco" class="text-lg font-bold text-gold-dark">Sob Consulta</span>
+                </div>
+                <button onclick="confirmarAdicaoCarrinho()" class="bg-gold hover:bg-gold-dark text-white px-6 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-md flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> Adicionar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DRAWER / MODAL DO CARRINHO DE SELEÇÃO -->
+    <div id="carrinho-modal" class="fixed inset-0 bg-black/60 z-50 hidden transition-opacity duration-300 flex justify-end">
+        <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col justify-between transform transition-transform duration-300">
+            <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-dark text-white">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-cake-candles text-gold text-xl"></i>
+                    <h3 class="font-serif font-bold text-lg text-gold">Sua Lista de Pedido</h3>
+                </div>
+                <button onclick="toggleCarrinho()" class="text-white/80 hover:text-white text-xl p-1"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="p-5 overflow-y-auto flex-1 space-y-3" id="itens-carrinho"></div>
+
+            <div class="p-5 border-t border-gray-100 bg-cream space-y-4">
+                <div class="bg-white p-3.5 rounded-xl border border-gold/30 text-xs space-y-1">
+                    <span class="block font-bold text-gold-dark uppercase tracking-wider">Directo para Atendimento:</span>
+                    <p class="text-gray-600">O seu pedido será organizado e enviado via WhatsApp para o número <strong>+258 84 217 8621</strong>.</p>
+                </div>
+
+                <div class="space-y-1 pt-2">
+                    <div class="flex items-center justify-between text-base font-bold text-dark border-t border-gold/20 pt-2">
+                        <span>Total do Pedido:</span>
+                        <span id="total-carrinho" class="text-xl text-gold-dark font-extrabold">Sob Consulta</span>
+                    </div>
+                </div>
+
+                <button onclick="enviarPedidoWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-xs uppercase tracking-wider">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Enviar Pedido no WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+    <a href="https://wa.me/258842178621?text=Ol%C3%A1%20JF%20Cake%20Design!%20Vim%20pelo%20site%20e%20gostaria%20de%20informa%C3%A7%C3%B5es." 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 bg-emerald-500 hover:bg-emerald-600 text-white p-4 md:px-5 md:py-3.5 rounded-full shadow-2xl transition-all duration-300 flex items-center gap-2 group hover:scale-105 active:scale-95 border-2 border-white"
+       aria-label="Atendimento WhatsApp">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden md:inline font-bold text-xs uppercase tracking-wider">Falar no WhatsApp</span>
+    </a>
+
+    <!-- BARRA DE MENU FLUTUANTE (MOBILE) -->
+    <nav class="fixed bottom-3 left-4 right-4 z-40 bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-gold/30 p-2 md:hidden">
+        <div class="flex justify-around items-center">
+            <a href="#inicio" class="flex flex-col items-center py-1 px-2 text-gray-600 hover:text-gold transition text-center">
+                <i class="fa-solid fa-house text-base"></i>
+                <span class="text-[10px] font-semibold mt-0.5">Início</span>
+            </a>
+            <a href="#cursos" class="flex flex-col items-center py-1 px-2 text-gold font-bold transition text-center">
+                <i class="fa-solid fa-graduation-cap text-base"></i>
+                <span class="text-[10px] font-semibold mt-0.5">Cursos</span>
+            </a>
+            <a href="#casamentos" class="flex flex-col items-center py-1 px-2 text-gray-600 hover:text-gold transition text-center">
+                <i class="fa-solid fa-heart text-base"></i>
+                <span class="text-[10px] font-semibold mt-0.5">Casamento</span>
+            </a>
+            <a href="#catalogo" class="flex flex-col items-center py-1 px-2 text-gray-600 hover:text-gold transition text-center">
+                <i class="fa-solid fa-cake-candles text-base"></i>
+                <span class="text-[10px] font-semibold mt-0.5">Catálogo</span>
+            </a>
+            <button onclick="toggleCarrinho()" class="relative flex flex-col items-center py-1 px-2 text-gold font-bold transition text-center">
+                <i class="fa-solid fa-basket-shopping text-base"></i>
+                <span class="text-[10px] font-semibold mt-0.5">Pedido</span>
+                <span id="cart-count-float" class="absolute -top-1 -right-1 bg-gold text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-white">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- FOOTER -->
+    <footer id="contacto" class="bg-dark text-white pt-12 pb-16 md:pb-8 border-t border-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+            <div class="space-y-3 flex flex-col items-center md:items-start">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full border border-gold flex items-center justify-center bg-cream font-serif font-bold text-gold text-lg overflow-hidden shrink-0 shadow-sm">
+                        <img src="img/logo.jpg" onerror="this.onerror=null; this.nextElementSibling.classList.remove('hidden'); this.remove();" alt="JF Logo" class="w-full h-full object-cover">
+                        <span class="hidden">JF</span>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold tracking-wide text-gold uppercase">JF Cake Design</h3>
+                </div>
+                <p class="text-gray-400 text-xs leading-relaxed max-w-sm">Especialista em Cake Design com mais de 8 anos de experiência. Criando bolos memoráveis e formando novos talentos da confeitaria em Moçambique.</p>
+            </div>
+            
+            <div class="space-y-3">
+                <h4 class="text-xs font-bold uppercase text-gold tracking-wider">Localização & Contacto</h4>
+                <p class="text-gray-300 text-xs"><i class="fa-solid fa-location-dot mr-2 text-gold"></i> Maputo, Moçambique</p>
+                <p class="text-gray-300 text-xs"><i class="fa-solid fa-phone mr-2 text-gold"></i> +258 84 217 8621</p>
+                <p class="text-gray-300 text-xs"><i class="fa-solid fa-envelope mr-2 text-gold"></i> atendimento@jfcakedesign.co.mz</p>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-xs font-bold uppercase text-gold tracking-wider">Redes Sociais</h4>
+                <div class="flex justify-center md:justify-start gap-4 text-2xl pt-1">
+                    <a href="https://wa.me/258842178621" target="_blank" class="hover:text-gold transition text-white"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/jf_cake_design" target="_blank" class="hover:text-gold transition text-white"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-white/10 my-8 max-w-7xl mx-auto">
+        <div class="text-center text-xs text-gray-500">&copy; 2026 JF Cake Design. Todos os direitos reservados.</div>
+    </footer>
+
+    <!-- SCRIPTS JS -->
+    <script src="js/script.js"></script>
+    <script>
+        let categoriaAtual = 'todos';
+        let indicesImagensAtivas = {};
+        let carrinho = [];
+        let produtoSelecionadoTemp = null;
+        let precoCalculadoTemp = 0;
+        let timerSlideshow = null;
+        let ultimoCalculoEvento = null;
+
+        const IMG_FALLBACK = "https://images.unsplash.com/photo-1535141192574-5d4897c13136?w=600&auto=format&fit=crop";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (typeof produtosJF !== 'undefined') {
+                renderizarProdutos(produtosJF);
+            }
+            iniciarSlideshowAutomatico();
+        });
+
+        function tratarErroImagem(imgElement) {
+            imgElement.onerror = null;
+            imgElement.src = IMG_FALLBACK;
+        }
+
+        function abrirZoom(src) {
+            const modal = document.getElementById('modalZoom');
+            const img = document.getElementById('imgModalZoom');
+            img.src = src;
+            modal.classList.remove('hidden');
+        }
+
+        function fecharZoom() {
+            document.getElementById('modalZoom').classList.add('hidden');
+        }
+
+        function iniciarSlideshowAutomatico() {
+            if (timerSlideshow) clearInterval(timerSlideshow);
+            timerSlideshow = setInterval(() => {
+                if (typeof produtosJF !== 'undefined') {
+                    produtosJF.forEach(produto => {
+                        if (produto.imagens && produto.imagens.length > 1) {
+                            mudarFotoCard(produto.id, 1, false);
+                        }
+                    });
+                }
+            }, 4000);
+        }
+
+        function renderizarProdutos(lista) {
+            const container = document.getElementById('lista-produtos');
+            container.innerHTML = "";
+
+            if (!lista || lista.length === 0) {
+                container.innerHTML = `<p class="col-span-full text-center text-gray-400 italic py-12 text-sm">Nenhum produto encontrado nesta categoria.</p>`;
+                return;
+            }
+
+            lista.forEach(p => {
+                const fotosArray = p.imagens && p.imagens.length > 0 ? p.imagens : [IMG_FALLBACK];
+                const pId = p.id;
+                if (indicesImagensAtivas[pId] === undefined) indicesImagensAtivas[pId] = 0;
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-gold/20 flex flex-col justify-between transition-all duration-300 group";
+
+                let indicadoresHTML = "";
+                if (fotosArray.length > 1) {
+                    indicadoresHTML = `
+                        <div id="dots-${pId}" class="absolute bottom-2 left-0 right-0 flex justify-center gap-1.5 z-10">
+                            ${fotosArray.map((_, idx) => `
+                                <span class="dot-${pId} w-2 h-2 rounded-full transition-all duration-300 ${idx === indicesImagensAtivas[pId] ? 'bg-gold w-5' : 'bg-white/70'}"></span>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <div class="relative overflow-hidden aspect-[4/3] bg-cream group/img">
+                            <img id="img-slide-${pId}" src="${fotosArray[indicesImagensAtivas[pId]]}" onerror="tratarErroImagem(this)" onclick="abrirZoom(this.src)" alt="${p.nome}" class="img-fade w-full h-full object-cover group-hover:scale-105 cursor-zoom-in">
+                            <span class="absolute top-3 right-3 bg-dark/90 text-gold text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider z-10 border border-gold/30">${p.categoria}</span>
+                            
+                            ${fotosArray.length > 1 ? `
+                                <button onclick="mudarFotoCard(${pId}, -1, true)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-gold text-white w-7 h-7 rounded-full flex items-center justify-center text-xs z-20 transition">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <button onclick="mudarFotoCard(${pId}, 1, true)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-gold text-white w-7 h-7 rounded-full flex items-center justify-center text-xs z-20 transition">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                                ${indicadoresHTML}
+                            ` : ''}
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="font-serif text-lg font-bold text-dark group-hover:text-gold transition-colors">${p.nome}</h3>
+                            <p class="text-gray-500 text-xs leading-relaxed line-clamp-3">${p.descricao}</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0 flex items-center justify-between mt-2">
+                        <div>
+                            <span class="text-[10px] text-gray-400 block uppercase">Investimento</span>
+                            <span class="text-base font-bold text-gold-dark">${p.precoBase === 0 ? 'Sob Consulta' : parseFloat(p.precoBase).toLocaleString('pt-MZ') + ' MZN'}</span>
+                        </div>
+                        <button onclick="abrirModalOpcoes(${p.id})" class="bg-dark hover:bg-gold text-white px-4 py-2.5 rounded-xl font-semibold text-xs transition duration-300 flex items-center gap-2 shadow-sm uppercase tracking-wider">
+                            <i class="fa-solid fa-sliders"></i> Opções
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        window.mudarFotoCard = function(id, direcao, interacaoManual = false) {
+            const produto = produtosJF.find(p => p.id === id);
+            if (!produto) return;
+            const imgElement = document.getElementById(`img-slide-${id}`);
+            if (!imgElement) return;
+
+            const fotos = produto.imagens && produto.imagens.length > 0 ? produto.imagens : [IMG_FALLBACK];
+            let index = indicesImagensAtivas[id] + direcao;
+
+            if (index >= fotos.length) index = 0;
+            if (index < 0) index = fotos.length - 1;
+
+            indicesImagensAtivas[id] = index;
+
+            imgElement.style.opacity = '0.3';
+            setTimeout(() => {
+                imgElement.src = fotos[index];
+                imgElement.style.opacity = '1';
+            }, 150);
+
+            const dots = document.querySelectorAll(`.dot-${id}`);
+            dots.forEach((dot, idx) => {
+                dot.className = `dot-${id} ${idx === index ? 'w-5 h-2 rounded-full transition-all duration-300 bg-gold' : 'w-2 h-2 rounded-full transition-all duration-300 bg-white/70'}`;
+            });
+
+            if (interacaoManual) iniciarSlideshowAutomatico();
+        };
+
+        function adicionarPromoAoCarrinho(nomePromo, preco, detalhes) {
+            const itemPromo = {
+                idCart: Date.now(),
+                id: 999,
+                nome: `✨ ${nomePromo}`,
+                detalhes: detalhes,
+                preco: preco,
+                qtd: 1
+            };
+            carrinho.push(itemPromo);
+            atualizarCarrinho();
+            toggleCarrinho(true);
+        }
+
+        function abrirModalOpcoes(idProduto) {
+            const produto = produtosJF.find(p => p.id === idProduto);
+            if (!produto) return;
+
+            produtoSelecionadoTemp = JSON.parse(JSON.stringify(produto));
+            document.getElementById('modalOpcoesTitulo').innerText = produto.nome;
+            const corpo = document.getElementById('modalOpcoesCorpo');
+            corpo.innerHTML = "";
+
+            if (produto.opcoes && (produto.opcoes.tamanhos || produto.opcoes.recheios)) {
+                const listaOpcoesPreco = produto.opcoes.tamanhos || produto.opcoes.recheios;
+                const tituloGrupo = produto.opcoes.tamanhos ? "Escolha a Opção / Formato:" : "Escolha o Recheio / Sabor:";
+                
+                let htmlGrupo = `<div class="space-y-2">
+                    <label class="block text-xs font-bold text-dark uppercase tracking-wider">${tituloGrupo}</label>
+                    <div class="space-y-2">`;
+                
+                listaOpcoesPreco.forEach((op, idx) => {
+                    const preco = typeof op === 'object' ? op.preco : produto.precoBase;
+                    const nome = typeof op === 'object' ? op.nome : op;
+                    const checked = idx === 0 ? 'checked' : '';
+
+                    htmlGrupo += `
+                        <label class="flex items-center justify-between p-3.5 border border-gold/20 rounded-xl cursor-pointer hover:border-gold transition bg-white">
+                            <div class="flex items-center gap-2.5">
+                                <input type="radio" name="opcaoPrincipal" value="${nome}" data-preco="${preco}" ${checked} onchange="atualizarPrecoModal()" class="accent-gold w-4 h-4">
+                                <span class="text-xs sm:text-sm font-semibold text-dark">${nome}</span>
+                            </div>
+                            <span class="text-xs sm:text-sm font-bold text-gold-dark">${preco === 0 ? 'Sob Consulta' : preco.toLocaleString('pt-MZ') + ' MZN'}</span>
+                        </label>
+                    `;
+                });
+                htmlGrupo += `</div></div>`;
+                corpo.innerHTML += htmlGrupo;
+            }
+
+            corpo.innerHTML += `
+                <div class="space-y-2 pt-1">
+                    <label class="block text-xs font-bold text-dark uppercase tracking-wider">Observações / Detalhes do Evento:</label>
+                    <textarea id="obsProduto" rows="2" placeholder="Ex: Data do evento, tema, paleta de cores..." class="w-full p-3 border border-gold/20 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-gold bg-cream"></textarea>
+                </div>
+            `;
+
+            atualizarPrecoModal();
+            document.getElementById('modalOpcoes').classList.remove('hidden');
+        }
+
+        function fecharModalOpcoes() {
+            document.getElementById('modalOpcoes').classList.add('hidden');
+        }
+
+        function atualizarPrecoModal() {
+            const radioSelecionado = document.querySelector('input[name="opcaoPrincipal"]:checked');
+            if (radioSelecionado) {
+                precoCalculadoTemp = parseFloat(radioSelecionado.getAttribute('data-preco'));
+            } else {
+                precoCalculadoTemp = produtoSelecionadoTemp.precoBase;
+            }
+            document.getElementById('modalOpcoesPreco').innerText = precoCalculadoTemp === 0 ? 'Sob Consulta' : `${precoCalculadoTemp.toLocaleString('pt-MZ')} MZN`;
+        }
+
+        function confirmarAdicaoCarrinho() {
+            const radioSelecionado = document.querySelector('input[name="opcaoPrincipal"]:checked');
+            const obs = document.getElementById('obsProduto').value.trim();
+
+            let detalhes = [];
+            if (radioSelecionado) detalhes.push(radioSelecionado.value);
+            if (obs) detalhes.push(`Obs: ${obs}`);
+
+            const itemParaCarrinho = {
+                idCart: Date.now(),
+                id: produtoSelecionadoTemp.id,
+                nome: produtoSelecionadoTemp.nome,
+                detalhes: detalhes.join(' | '),
+                preco: precoCalculadoTemp,
+                qtd: 1
+            };
+
+            carrinho.push(itemParaCarrinho);
+            fecharModalOpcoes();
+            atualizarCarrinho();
+            toggleCarrinho(true);
+        }
+
+        function removerItemCarrinho(idCart) {
+            carrinho = carrinho.filter(i => i.idCart !== idCart);
+            atualizarCarrinho();
+        }
+
+        function alterarQuantidade(idCart, delta) {
+            const item = carrinho.find(i => i.idCart === idCart);
+            if (item) {
+                item.qtd += delta;
+                if (item.qtd <= 0) {
+                    removerItemCarrinho(idCart);
+                    return;
+                }
+            }
+            atualizarCarrinho();
+        }
+
+        function atualizarCarrinho() {
+            const container = document.getElementById('itens-carrinho');
+            const headerCount = document.getElementById('cart-count-header');
+            const floatCounts = document.querySelectorAll('#cart-count-float');
+
+            container.innerHTML = "";
+            let totalItens = 0;
+
+            if (carrinho.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-gray-400">
+                    <i class="fa-solid fa-cake-candles text-4xl mb-3 block text-gold/40"></i>
+                    <p class="text-xs sm:text-sm">Nenhum item selecionado.</p>
+                </div>`;
+            } else {
+                carrinho.forEach(item => {
+                    const subtotal = item.preco * item.qtd;
+                    totalItens += item.qtd;
+
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = "bg-cream p-3.5 rounded-xl border border-gold/20 space-y-2 relative group";
+                    itemDiv.innerHTML = `
+                        <div class="flex items-start justify-between pr-6">
+                            <div>
+                                <h4 class="font-serif font-bold text-dark text-sm">${item.nome}</h4>
+                                <p class="text-[10px] text-gold-dark font-medium leading-snug">${item.detalhes}</p>
+                            </div>
+                            <span class="font-bold text-gold-dark text-xs">${subtotal === 0 ? 'Sob Consulta' : subtotal.toLocaleString('pt-MZ') + ' MZN'}</span>
+                        </div>
+                        
+                        <button onclick="removerItemCarrinho(${item.idCart})" title="Remover item" class="absolute top-2.5 right-2.5 text-red-400 hover:text-red-600 p-1 text-xs">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+
+                        <div class="flex items-center justify-between border-t border-gold/10 pt-2">
+                            <span class="text-[10px] text-gray-400">${item.preco === 0 ? 'Sob Consulta' : item.preco.toLocaleString('pt-MZ') + ' MZN un.'}</span>
+                            <div class="flex items-center border border-gold/30 rounded-lg bg-white overflow-hidden">
+                                <button onclick="alterarQuantidade(${item.idCart}, -1)" class="px-2 py-0.5 text-gray-600 hover:bg-gray-100 text-xs font-bold">-</button>
+                                <span class="px-2 text-xs font-bold text-dark">${item.qtd}</span>
+                                <button onclick="alterarQuantidade(${item.idCart}, 1)" class="px-2 py-0.5 text-gray-600 hover:bg-gray-100 text-xs font-bold">+</button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(itemDiv);
+                });
+            }
+
+            if (headerCount) headerCount.innerText = totalItens;
+            floatCounts.forEach(fc => fc.innerText = totalItens);
+            atualizarTotalCarrinho();
+        }
+
+        function atualizarTotalCarrinho() {
+            let subtotal = 0;
+            let temSobConsulta = false;
+
+            carrinho.forEach(item => {
+                if (item.preco === 0) temSobConsulta = true;
+                subtotal += (item.preco * item.qtd);
+            });
+
+            document.getElementById('total-carrinho').innerText = (subtotal === 0 || temSobConsulta) ? 'Sob Consulta' : `${subtotal.toLocaleString('pt-MZ')} MZN`;
+        }
+
+        function toggleCarrinho(forcarAbertura = false) {
+            const modal = document.getElementById('carrinho-modal');
+            if (forcarAbertura || modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function enviarPedidoWhatsApp() {
+            if (carrinho.length === 0) {
+                alert("Sua lista de pedido está vazia.");
+                return;
+            }
+
+            const telefone = "258842178621";
+            let mensagem = "👋 Olá, equipa da JF Cake Design! Gostaria de informações/inscrição para o seguinte pedido:\n\n";
+
+            let subtotal = 0;
+            carrinho.forEach(item => {
+                const sub = item.preco * item.qtd;
+                subtotal += sub;
+                mensagem += `• *${item.nome}* (${item.detalhes})\n  *Qtd:* ${item.qtd}x | *Valor:* ${sub === 0 ? 'Sob Consulta' : sub.toLocaleString('pt-MZ') + ' MZN'}\n\n`;
+            });
+
+            mensagem += `─────────────\n`;
+            mensagem += `💰 *Valor Total Estimado:* ${subtotal === 0 ? 'Sob Consulta' : subtotal.toLocaleString('pt-MZ') + ' MZN'}\n\n`;
+            mensagem += `Aguardando o vosso retorno para confirmar os detalhes. Muito obrigada!`;
+
+            window.open(`https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`, '_blank');
+        }
+
+        function calcularEvento(e) {
+            e.preventDefault();
+            const pessoas = parseInt(document.getElementById('calcPessoas').value);
+            const tipo = document.getElementById('calcTipo').value;
+
+            if (!pessoas || pessoas < 1) return;
+
+            const docesSugeridos = Math.ceil(pessoas * 3);
+            let boloSugerido = "1 Andar (Forma 22)";
+
+            if (pessoas > 20 && pessoas <= 50) boloSugerido = "2 Andares Elegante";
+            else if (pessoas > 50 && pessoas <= 120) boloSugerido = "3 Andares Majestoso";
+            else if (pessoas > 120 && pessoas <= 200) boloSugerido = "4 Andares de Luxo";
+            else if (pessoas > 200) boloSugerido = "5 Andares Grande Gala";
+
+            document.getElementById('resSalgados').innerText = `${docesSugeridos} unidades`;
+            document.getElementById('resBolo').innerText = boloSugerido;
+
+            ultimoCalculoEvento = { pessoas, tipo, docesSugeridos, boloSugerido };
+            document.getElementById('resultadoCalculadora').classList.remove('hidden');
+        }
+
+        function enviarCalculoWhatsApp() {
+            if (!ultimoCalculoEvento) return;
+            const telefone = "258842178621";
+            
+            let msg = `👋 Olá, JF Cake Design!\n\nUtilizei a calculadora no vosso site para o meu evento e gostaria de um orçamento completo:\n\n`;
+            msg += `👥 *Nº de Convidados:* ${ultimoCalculoEvento.pessoas}\n`;
+            msg += `🎉 *Tipo de Celebração:* ${ultimoCalculoEvento.tipo}\n\n`;
+            msg += `📌 *Estrutura Recomendada:*\n`;
+            msg += `• *Bolo:* ${ultimoCalculoEvento.boloSugerido}\n`;
+            msg += `• *Doces Finos:* ${ultimoCalculoEvento.docesSugeridos} unidades\n\n`;
+            msg += `Podemos alinhar a disponibilidade de data?`;
+
+            window.open(`https://wa.me/${telefone}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function filtrarCategoria(categoria, btnElement) {
+            categoriaAtual = categoria;
+            document.getElementById('campo-busca').value = "";
+            document.querySelectorAll('.btn-cat').forEach(b => {
+                b.className = "btn-cat shrink-0 px-5 py-2 rounded-xl font-medium text-gray-600 hover:text-gold text-xs transition";
+            });
+            if(btnElement) {
+                btnElement.className = "btn-cat shrink-0 px-5 py-2 rounded-xl font-bold bg-gold text-white text-xs transition shadow-sm";
+            }
+            filtrarProdutos();
+        }
+
+        function filtrarProdutos() {
+            const termo = document.getElementById('campo-busca').value.toLowerCase().trim();
+            let dados = produtosJF;
+
+            if (categoriaAtual !== 'todos') {
+                dados = dados.filter(p => p.categoria.toLowerCase() === categoriaAtual.toLowerCase());
+            }
+
+            if (termo !== "") {
+                dados = dados.filter(p => 
+                    p.nome.toLowerCase().includes(termo) || 
+                    p.descricao.toLowerCase().includes(termo)
+                );
+            }
+
+            renderizarProdutos(dados);
+        }
+    </script>
+</body>
+</html>
